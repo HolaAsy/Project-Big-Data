@@ -1,0 +1,64 @@
+# Jalur B: HDFS (1 NameNode + 1 DataNode) + container Spark untuk menjalankan benchmark.
+# Struktur yang diharapkan:
+#   C:\Project_BigData\data\output\skenario   <- SEMUA data (csv, parquet, skema_kolom.csv, summary_skenario.csv)
+#   C:\Project_BigData\hdfs_parquet            <- folder ini
+# Jalankan dari folder ini:  docker compose up -d --build
+# Web HDFS: http://localhost:9870
+# Jangan dijalankan bersamaan dengan jalur A (MinIO + ClickHouse): hentikan dulu dengan `docker compose stop` di sana.
+#
+# Data HDFS disimpan di volume Docker (namenode_data, datanode_data):
+#   docker compose stop / down  -> data HDFS TETAP ADA
+#   docker compose down -v      -> data HDFS DIHAPUS (volume ikut terhapus)
+
+services:
+  namenode:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: hadoop
+    image: hdfs-parquet-hadoop
+    container_name: namenode
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    ports:
+      - "9870:9870"                 # web UI NameNode
+    env_file:
+      - ./hadoop.env
+    environment:
+      ENSURE_NAMENODE_DIR: "/hadoop-data/name/current"   # diformat otomatis hanya jika folder ini belum ada (current/ baru ada setelah format)
+    volumes:
+      - namenode_data:/hadoop-data               # dipasang di folder induk agar format pertama kali berjalan
+
+  datanode:
+    image: hdfs-parquet-hadoop
+    container_name: datanode
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    env_file:
+      - ./hadoop.env
+    volumes:
+      - datanode_data:/hadoop-data
+    depends_on:
+      - namenode
+
+  spark:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: spark
+    container_name: spark
+    command: ["sleep", "infinity"]  # container dibiarkan hidup; skrip dijalankan dengan `docker compose exec`
+    environment:
+      HDFS_URL: "hdfs://namenode:8020"
+      DATA_DIR: "/data"
+      HADOOP_USER_NAME: "hadoop"                # folder induk HDFS milik user hadoop; container berjalan sebagai root
+    volumes:
+      - .:/app                                  # skrip + folder results (tampil juga di Windows)
+      - ../data/output/skenario:/data:ro        # = C:\Project_BigData\data\output\skenario (semua file diunggah ke HDFS; hanya baca)
+    depends_on:
+      - namenode
+      - datanode
+
+volumes:
+  namenode_data:
+  datanode_data:

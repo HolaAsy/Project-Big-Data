@@ -1,0 +1,9 @@
+scale,format,source_table,target_table,source_rows,rows,load_seconds,clickhouse_compressed_bytes,clickhouse_uncompressed_bytes,minio_source_object,minio_source_bytes
+1x,CSV,orders_csv_1x,orders_mergetree_csv_1x,20848,20848,0.846,805563,2507154,scale=1x/dataset.csv,4281211
+1x,PARQUET,orders_parquet_1x,orders_mergetree_parquet_1x,20848,20848,0.385,805563,2507154,scale=1x/dataset.parquet,594759
+10x,CSV,orders_csv_10x,orders_mergetree_csv_10x,208480,208480,4.082,2358904,24947281,scale=10x/dataset.csv,43747048
+10x,PARQUET,orders_parquet_10x,orders_mergetree_parquet_10x,208480,208480,2.188,2358904,24947281,scale=10x/dataset.parquet,4028506
+50x,CSV,orders_csv_50x,orders_mergetree_csv_50x,1042400,1042400,7.405,6980043,124663701,scale=50x/dataset.csv,219150768
+50x,PARQUET,orders_parquet_50x,orders_mergetree_parquet_50x,1042400,1042400,3.295,6980043,124663701,scale=50x/dataset.parquet,18912713
+100x,CSV,orders_csv_100x,orders_mergetree_csv_100x,2084800,2084800,16.448,12466927,249191826,scale=100x/dataset.csv,438405418
+100x,PARQUET,orders_parquet_100x,orders_mergetree_parquet_100x,2084800,2084800,5.1,12491603,249191826,scale=100x/dataset.parquet,37842090

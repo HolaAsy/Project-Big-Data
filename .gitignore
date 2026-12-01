@@ -1,0 +1,14 @@
+@"
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Data besar
+data/raw/
+data/output/
+
+# Secret
+.env
+"@ | Out-File -Encoding utf8 .gitignore
