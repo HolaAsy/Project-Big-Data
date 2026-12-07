@@ -154,7 +154,7 @@ Keterangan diambil dari nama kolom. Tipe di kolom kedua dipakai ClickHouse; Spar
 
 ```
 C:\Project_BigData\
-├── README.md                          <- file ini
+├── README.md                          
 ├── data\
 │   ├── raw\all_months_clean.csv       <- data mentah (opsional; diunggah ke bucket ecom-raw)
 │   └── output\skenario\               <- dataset hasil preprocessing (dibaca kedua jalur)
