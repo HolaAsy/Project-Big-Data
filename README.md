@@ -38,7 +38,6 @@ Angka di bawah dari skala **100x (2.084.800 baris)**. Waktu dalam detik, memakai
 | Format mana yang lebih baik? | **Parquet** lebih kecil (37,84 MB vs 438,41 MB, sekitar 11,6×) dan lebih cepat ditulis, dibaca, dan di-query dibanding CSV di semua teknologi. |
 | Query tercepat? | Tabel **ClickHouse MergeTree**: rata-rata Q1–Q4 sekitar **0,14 detik**, hampir sama untuk CSV (0,136) maupun Parquet (0,139). |
 | Spark SQL vs ClickHouse? | Pada Parquet: Spark SQL di HDFS **0,520 detik**, ClickHouse MergeTree **0,139 detik** (sekitar 3,7× lebih cepat). Pada CSV selisihnya lebih besar (2,299 vs 0,136). |
-| Ukuran di ClickHouse? | Terkompresi hanya **12,47 MB** (lihat catatan di [bagian 13](#13-batasan-dan-catatan-penting): sebagian karena data 10x–100x adalah salinan). |
 | Keandalan pengujian? | Semua percobaan berhasil: **504/504** (jalur A) dan **313/313** (jalur B). |
 
 **Rekomendasi:** simpan data sebagai **Parquet di MinIO**, lalu muat ke tabel **MergeTree** di ClickHouse untuk query interaktif.
